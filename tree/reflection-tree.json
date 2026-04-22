@@ -1,0 +1,318 @@
+[
+  {
+    "id": "n_start",
+    "parentId": null,
+    "type": "start",
+    "text": "Good morning. Let's reflect on yesterday together. Ready to spend five minutes on three dimensions of your work?",
+    "routing": {
+      "Begin": "q_1_opening"
+    }
+  },
+  {
+    "id": "q_1_opening",
+    "parentId": "n_start",
+    "type": "question",
+    "text": "When you think about yesterday—your wins and your struggles—where do you see yourself in the story?",
+    "options": [
+      "The things I made happen",
+      "External factors that shaped the day",
+      "A mix of my actions and circumstances",
+      "Challenges I hadn't expected",
+      "Something I learned"
+    ],
+    "routing": {
+      "The things I made happen": "d_1_assess",
+      "External factors that shaped the day": "d_1_assess",
+      "A mix of my actions and circumstances": "d_1_assess",
+      "Challenges I hadn't expected": "d_1_assess",
+      "Something I learned": "d_1_assess"
+    },
+    "signal": "axis1:starting"
+  },
+  {
+    "id": "d_1_assess",
+    "parentId": "q_1_opening",
+    "type": "decision",
+    "text": "Assessing locus orientation...",
+    "routing": {
+      "The things I made happen": "q_1_challenge",
+      "External factors that shaped the day": "q_1_challenge",
+      "A mix of my actions and circumstances": "q_1_challenge",
+      "Challenges I hadn't expected": "q_1_growth",
+      "Something I learned": "q_1_growth"
+    }
+  },
+  {
+    "id": "q_1_challenge",
+    "parentId": "d_1_assess",
+    "type": "question",
+    "text": "When something didn't go as planned yesterday, what did you notice about it?",
+    "options": [
+      "I could have done something differently",
+      "Circumstances were truly beyond my control",
+      "Both—I had some control but not complete control",
+      "I had to adapt on the fly"
+    ],
+    "routing": {
+      "I could have done something differently": "d_1_outcome",
+      "Circumstances were truly beyond my control": "d_1_outcome",
+      "Both—I had some control but not complete control": "d_1_outcome",
+      "I had to adapt on the fly": "d_1_outcome"
+    },
+    "signal": "axis1:control"
+  },
+  {
+    "id": "q_1_growth",
+    "parentId": "d_1_assess",
+    "type": "question",
+    "text": "How did yesterday shape how you think about yourself as a professional?",
+    "options": [
+      "It revealed a gap I need to close",
+      "It confirmed a strength I already knew I had",
+      "It didn't really change my perspective",
+      "It inspired me to try something new"
+    ],
+    "routing": {
+      "It revealed a gap I need to close": "d_1_outcome",
+      "It confirmed a strength I already knew I had": "d_1_outcome",
+      "It didn't really change my perspective": "d_1_outcome",
+      "It inspired me to try something new": "d_1_outcome"
+    },
+    "signal": "axis1:mindset"
+  },
+  {
+    "id": "d_1_outcome",
+    "parentId": ["q_1_challenge", "q_1_growth"],
+    "type": "decision",
+    "text": "Processing Axis 1 signals and routing to reflection...",
+    "routing": {
+      "default": "r_1_locus"
+    }
+  },
+  {
+    "id": "r_1_locus",
+    "parentId": "d_1_outcome",
+    "type": "reflection",
+    "text": "What I hear is that you're noticing where your influence actually begins and ends. That's the foundation—locus of control. Some days feel like things happen *to* us. Other days we feel like authors in our own story. Both are real experiences. The insight is developing the skill to distinguish between them and to expand your agency where it truly exists. Growth mindset isn't about pretending you have infinite control. It's about recognizing that the gap between where you are and where you want to be is not fixed—it's a learning opportunity.",
+    "signal": "axis1:reflection"
+  },
+  {
+    "id": "bridge_1_2",
+    "parentId": "r_1_locus",
+    "type": "bridge",
+    "text": "Now let's look deeper—at what actually drove your choices and effort yesterday.",
+    "target": "q_2_opening"
+  },
+  {
+    "id": "q_2_opening",
+    "parentId": "bridge_1_2",
+    "type": "question",
+    "text": "What were you most focused on accomplishing yesterday?",
+    "options": [
+      "Delivering real value to my team or customers",
+      "Meeting what I felt I owed to others",
+      "Earning recognition or compensation I felt I deserved",
+      "Growing my own capabilities and knowledge",
+      "Hitting my personal goals and standards"
+    ],
+    "routing": {
+      "Delivering real value to my team or customers": "d_2_assess",
+      "Meeting what I felt I owed to others": "d_2_assess",
+      "Earning recognition or compensation I felt I deserved": "d_2_assess",
+      "Growing my own capabilities and knowledge": "d_2_assess",
+      "Hitting my personal goals and standards": "d_2_assess"
+    },
+    "signal": "axis2:orientation"
+  },
+  {
+    "id": "d_2_assess",
+    "parentId": "q_2_opening",
+    "type": "decision",
+    "text": "Assessing contribution vs entitlement orientation...",
+    "routing": {
+      "Delivering real value to my team or customers": "q_2_values",
+      "Meeting what I felt I owed to others": "q_2_values",
+      "Earning recognition or compensation I felt I deserved": "q_2_reflect",
+      "Growing my own capabilities and knowledge": "q_2_values",
+      "Hitting my personal goals and standards": "q_2_reflect"
+    }
+  },
+  {
+    "id": "q_2_values",
+    "parentId": "d_2_assess",
+    "type": "question",
+    "text": "Did that contribution-focused effort leave you energized or depleted?",
+    "options": [
+      "Energized—giving felt good",
+      "Depleted—I gave more than I got back",
+      "Neither; it was just work to do",
+      "Energized, but with a hint of resentment"
+    ],
+    "routing": {
+      "Energized—giving felt good": "d_2_outcome",
+      "Depleted—I gave more than I got back": "d_2_outcome",
+      "Neither; it was just work to do": "d_2_outcome",
+      "Energized, but with a hint of resentment": "d_2_outcome"
+    },
+    "signal": "axis2:contribution"
+  },
+  {
+    "id": "q_2_reflect",
+    "parentId": "d_2_assess",
+    "type": "question",
+    "text": "How satisfied were you with the return on your effort yesterday?",
+    "options": [
+      "I got what I worked hard for",
+      "I should have received more",
+      "It felt fair enough",
+      "I'd rather focus on contribution next time"
+    ],
+    "routing": {
+      "I got what I worked hard for": "d_2_outcome",
+      "I should have received more": "d_2_outcome",
+      "It felt fair enough": "d_2_outcome",
+      "I'd rather focus on contribution next time": "d_2_outcome"
+    },
+    "signal": "axis2:entitlement"
+  },
+  {
+    "id": "d_2_outcome",
+    "parentId": ["q_2_values", "q_2_reflect"],
+    "type": "decision",
+    "text": "Processing Axis 2 signals and routing to reflection...",
+    "routing": {
+      "default": "r_2_contribution"
+    }
+  },
+  {
+    "id": "r_2_contribution",
+    "parentId": "d_2_outcome",
+    "type": "reflection",
+    "text": "Here's what's important: Notice what *motivates* you is a gift. Contribution-oriented people fuel their teams. They also risk burnout without boundaries. Entitlement-focused thinking isn't the villain in this story—it's self-protection, and it can harden if left unexamined. The healthiest people I know move fluidly between both. They give generously *and* honor what they need. They ask for recognition not out of narcissism but because compensation reflects value. The question isn't which is right—it's whether you're *choosing* consciously or defaulting by habit.",
+    "signal": "axis2:reflection"
+  },
+  {
+    "id": "bridge_2_3",
+    "parentId": "r_2_contribution",
+    "type": "bridge",
+    "text": "One last dimension: perspective. Let's look at who was in your consideration set yesterday.",
+    "target": "q_3_opening"
+  },
+  {
+    "id": "q_3_opening",
+    "parentId": "bridge_2_3",
+    "type": "question",
+    "text": "When you made decisions yesterday, whose interests factored in?",
+    "options": [
+      "Mostly my own—my growth, my goals",
+      "My immediate team's success",
+      "Customers or people outside my direct team",
+      "The organization's broader mission",
+      "A conscious mix of all of these"
+    ],
+    "routing": {
+      "Mostly my own—my growth, my goals": "d_3_assess",
+      "My immediate team's success": "d_3_assess",
+      "Customers or people outside my direct team": "d_3_assess",
+      "The organization's broader mission": "d_3_assess",
+      "A conscious mix of all of these": "d_3_assess"
+    },
+    "signal": "axis3:scope"
+  },
+  {
+    "id": "d_3_assess",
+    "parentId": "q_3_opening",
+    "type": "decision",
+    "text": "Assessing radius of concern and altrocentrism...",
+    "routing": {
+      "Mostly my own—my growth, my goals": "q_3_scope",
+      "My immediate team's success": "q_3_others",
+      "Customers or people outside my direct team": "q_3_others",
+      "The organization's broader mission": "q_3_others",
+      "A conscious mix of all of these": "q_3_others"
+    }
+  },
+  {
+    "id": "q_3_scope",
+    "parentId": "d_3_assess",
+    "type": "question",
+    "text": "When you focused on yourself yesterday, were you thinking at all about impact on others?",
+    "options": [
+      "Purely self-focused; my path forward",
+      "Thought about how my growth helps my team",
+      "Thought about how my work affects customers",
+      "Balanced self-interest with others' needs"
+    ],
+    "routing": {
+      "Purely self-focused; my path forward": "d_3_outcome",
+      "Thought about how my growth helps my team": "d_3_outcome",
+      "Thought about how my work affects customers": "d_3_outcome",
+      "Balanced self-interest with others' needs": "d_3_outcome"
+    },
+    "signal": "axis3:selfvsothers"
+  },
+  {
+    "id": "q_3_others",
+    "parentId": "d_3_assess",
+    "type": "question",
+    "text": "Did thinking about others' needs energize or constrain you?",
+    "options": [
+      "Energized—their success genuinely matters to me",
+      "Constrained—I felt I had to put my needs aside",
+      "Both—I felt the tension between",
+      "Neither; I didn't feel internal conflict"
+    ],
+    "routing": {
+      "Energized—their success genuinely matters to me": "d_3_outcome",
+      "Constrained—I felt I had to put my needs aside": "d_3_outcome",
+      "Both—I felt the tension between": "d_3_outcome",
+      "Neither; I didn't feel internal conflict": "d_3_outcome"
+    },
+    "signal": "axis3:altrocentric"
+  },
+  {
+    "id": "d_3_outcome",
+    "parentId": ["q_3_scope", "q_3_others"],
+    "type": "decision",
+    "text": "Processing Axis 3 signals and routing to reflection...",
+    "routing": {
+      "default": "r_3_radius"
+    }
+  },
+  {
+    "id": "r_3_radius",
+    "parentId": "d_3_outcome",
+    "type": "reflection",
+    "text": "Your radius of concern—who you're thinking about and why—says a lot about how you're showing up in the world. Self-focused work isn't selfish. It's necessary for growth, for health, for becoming the best version of yourself. Altrocentric work isn't self-sacrifice. It's connection, it's meaning, it's contribution. Most days we're moving between both. What matters is whether you're *choosing* consciously or reacting to external pressure. You're not supposed to be all-altruistic all the time. Neither should you be purely self-focused. The art is the rhythm.",
+    "signal": "axis3:reflection"
+  },
+  {
+    "id": "r_closing",
+    "parentId": "r_3_radius",
+    "type": "reflection",
+    "text": "Here's what I notice about you: You're reflective. You notice where your control actually is. You notice what drives your choices. You're conscious of who matters in your decision-making. That awareness is rare. That's the foundation of growth. Tomorrow, here's your experiment: Pick one insight from today—one thing you noticed. And live it consciously for a day. Not perfectly. Just consciously.",
+    "signal": "axis3:closing"
+  },
+  {
+    "id": "d_final_route",
+    "parentId": "r_closing",
+    "type": "decision",
+    "text": "Preparing synthesis...",
+    "routing": {
+      "default": "n_summary"
+    }
+  },
+  {
+    "id": "n_summary",
+    "parentId": "d_final_route",
+    "type": "summary",
+    "text": "Your reflection today: You're someone navigating between agency and circumstance, between what you give and what you receive, and between your own growth and the people around you. That's not complexity—that's maturity. That's the dance of a professional who's thinking deeply about their impact. Keep going.",
+    "signal": "synthesis"
+  },
+  {
+    "id": "n_end",
+    "parentId": "n_summary",
+    "type": "end",
+    "text": "Thank you for taking time to reflect today. See you tomorrow."
+  }
+]
